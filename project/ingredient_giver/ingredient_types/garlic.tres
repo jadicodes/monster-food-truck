@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="IngredientType" load_steps=3 format=3 uid="uid://dl1w8va6apkde"]
+
+[ext_resource type="Script" uid="uid://bgwgjjvbalkg7" path="res://ingredient_giver/ingredient_types/ingredient_type.gd" id="1_k17fq"]
+[ext_resource type="Texture2D" uid="uid://dm2qxr38ecqt3" path="res://ingredient_giver/garlic.png" id="1_ng5ce"]
+
+[resource]
+script = ExtResource("1_k17fq")
+name = "garlic"
+room_texture = ExtResource("1_ng5ce")
+hand_texture = ExtResource("1_ng5ce")
+metadata/_custom_type_script = "uid://bgwgjjvbalkg7"

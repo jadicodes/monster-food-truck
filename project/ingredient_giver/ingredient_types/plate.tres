@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="IngredientType" load_steps=3 format=3 uid="uid://bjasiokrvrqqf"]
+
+[ext_resource type="Texture2D" uid="uid://w5263qagivst" path="res://ingredient_giver/ingredient_types/silver.png" id="1_e281o"]
+[ext_resource type="Script" uid="uid://bgwgjjvbalkg7" path="res://ingredient_giver/ingredient_types/ingredient_type.gd" id="1_jobfl"]
+
+[resource]
+script = ExtResource("1_jobfl")
+name = ""
+room_texture = ExtResource("1_e281o")
+hand_texture = ExtResource("1_e281o")
+metadata/_custom_type_script = "uid://bgwgjjvbalkg7"

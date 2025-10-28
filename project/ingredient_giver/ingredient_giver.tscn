@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dsfofjwtvrj1"]
+
+[ext_resource type="Script" uid="uid://bp8kds4yetfwa" path="res://ingredient_giver/ingredient_giver.gd" id="2_jn3j6"]
+
+[node name="IngredientGiver" type="TextureButton"]
+offset_right = 647.0
+offset_bottom = 356.0
+script = ExtResource("2_jn3j6")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6nu5emr6ne1e"]
+
+[ext_resource type="Script" uid="uid://kitrnl8csx3l" path="res://customers/customer.gd" id="1_qkhl4"]
+[ext_resource type="Texture2D" uid="uid://bdq6thtv88qnx" path="res://customers/button.png" id="2_rr8d6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_j8r61"]
+size = Vector2(115, 500)
+
+[node name="Customer" type="TextureRect"]
+texture = SubResource("PlaceholderTexture2D_j8r61")
+script = ExtResource("1_qkhl4")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 229.0
+offset_right = 81.0
+offset_bottom = 279.0
+texture_normal = ExtResource("2_rr8d6")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 104.0
+offset_right = 320.0
+offset_bottom = 149.0
+theme_override_font_sizes/font_size = 32
+text = "food please!"
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

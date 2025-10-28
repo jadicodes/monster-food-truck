@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://ckcrgx2t6jfxy"]
+
+[ext_resource type="Texture2D" uid="uid://df3c30rx4pfpt" path="res://foreground.png" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://bcrtv0fqfsd1h" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="Resource" uid="uid://dfqbe67hqtqc5" path="res://ingredient_giver/ingredient_types/goop.tres" id="4_036b0"]
+[ext_resource type="PackedScene" uid="uid://dsfofjwtvrj1" path="res://ingredient_giver/ingredient_giver.tscn" id="4_aqk2v"]
+[ext_resource type="Texture2D" uid="uid://bni5ek4doojxl" path="res://ingredient_giver/cauldron.png" id="4_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://bemgcpovckwlr" path="res://trash/trash.tscn" id="5_036b0"]
+[ext_resource type="Resource" uid="uid://dl1w8va6apkde" path="res://ingredient_giver/ingredient_types/garlic.tres" id="6_dwbse"]
+[ext_resource type="Texture2D" uid="uid://dm2qxr38ecqt3" path="res://ingredient_giver/garlic.png" id="7_ioo17"]
+[ext_resource type="Resource" uid="uid://bjasiokrvrqqf" path="res://ingredient_giver/ingredient_types/plate.tres" id="9_ioo17"]
+[ext_resource type="Texture2D" uid="uid://b4mf3tqqdp3bb" path="res://table.png" id="9_wse8f"]
+
+[node name="World" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_tlwt5")
+
+[node name="IgnoreCanvas" type="CanvasLayer" parent="."]
+
+[node name="Background" type="TextureRect" parent="IgnoreCanvas"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("1_f3sb7")
+
+[node name="Table" type="TextureRect" parent="IgnoreCanvas"]
+offset_left = -2.0
+offset_top = 768.0
+offset_right = 1165.0
+offset_bottom = 1106.0
+mouse_filter = 2
+texture = ExtResource("9_wse8f")
+
+[node name="InteractCanvas" type="CanvasLayer" parent="."]
+
+[node name="Cauldron" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+offset_left = 1272.0
+offset_top = 724.0
+offset_right = 1919.0
+offset_bottom = 1080.0
+texture_normal = ExtResource("4_gbfbk")
+ingredient_type = ExtResource("4_036b0")
+
+[node name="Garlic" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+offset_left = 1624.0
+offset_top = 220.0
+offset_right = 1729.0
+offset_bottom = 301.0
+texture_normal = ExtResource("7_ioo17")
+ingredient_type = ExtResource("6_dwbse")
+
+[node name="Plate" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+offset_left = -23.0
+offset_top = 8.0
+offset_right = 406.0
+offset_bottom = 231.0
+ingredient_type = ExtResource("9_ioo17")
+
+[node name="Trash" parent="InteractCanvas" instance=ExtResource("5_036b0")]
+offset_left = 337.0
+offset_top = 809.0
+offset_right = 706.0
+offset_bottom = 1159.0
+scale = Vector2(-1, 1)
+
+[node name="SpawnMarker" type="Marker2D" parent="."]
+position = Vector2(161, 373)
+
+[node name="Positon1Marker" type="Marker2D" parent="."]
+position = Vector2(1118, 250)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[connection signal="food_grabbed" from="InteractCanvas/Cauldron" to="." method="_on_ingredient_giver_food_grabbed"]
+[connection signal="food_grabbed" from="InteractCanvas/Garlic" to="." method="_on_ingredient_giver_food_grabbed"]
+[connection signal="food_grabbed" from="InteractCanvas/Plate" to="." method="_create_new_ingredient"]
+[connection signal="thrown_away" from="InteractCanvas/Trash" to="." method="_on_trash_thrown_away"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
