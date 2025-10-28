@@ -1,5 +1,5 @@
 class_name Ingredient
-extends TextureButton
+extends StaticBody2D
 
 var _name: String
 
@@ -9,4 +9,4 @@ func set_new_name(new_name):
 
 
 func set_texture(tex):
-	texture_normal = tex
+	$Sprite.texture = tex

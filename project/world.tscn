@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://ckcrgx2t6jfxy"]
+[gd_scene load_steps=14 format=3 uid="uid://ckcrgx2t6jfxy"]
 
 [ext_resource type="Texture2D" uid="uid://df3c30rx4pfpt" path="res://foreground.png" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://bcrtv0fqfsd1h" path="res://world.gd" id="1_tlwt5"]
@@ -8,8 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://bemgcpovckwlr" path="res://trash/trash.tscn" id="5_036b0"]
 [ext_resource type="Resource" uid="uid://dl1w8va6apkde" path="res://ingredient_giver/ingredient_types/garlic.tres" id="6_dwbse"]
 [ext_resource type="Texture2D" uid="uid://dm2qxr38ecqt3" path="res://ingredient_giver/garlic.png" id="7_ioo17"]
+[ext_resource type="Texture2D" uid="uid://lgvpas8mya35" path="res://ingredient_giver/plates.png" id="9_2o6r5"]
 [ext_resource type="Resource" uid="uid://bjasiokrvrqqf" path="res://ingredient_giver/ingredient_types/plate.tres" id="9_ioo17"]
 [ext_resource type="Texture2D" uid="uid://b4mf3tqqdp3bb" path="res://table.png" id="9_wse8f"]
+[ext_resource type="Resource" uid="uid://qbmvpac1wo3c" path="res://ingredient_giver/ingredient_types/silver.tres" id="10_ic0uy"]
+[ext_resource type="Texture2D" uid="uid://w5263qagivst" path="res://ingredient_giver/ingredient_types/silver.png" id="10_k3n1d"]
 
 [node name="World" type="Control"]
 layout_mode = 3
@@ -51,11 +54,20 @@ texture_normal = ExtResource("7_ioo17")
 ingredient_type = ExtResource("6_dwbse")
 
 [node name="Plate" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
-offset_left = -23.0
-offset_top = 8.0
-offset_right = 406.0
-offset_bottom = 231.0
+offset_left = 3.0
+offset_top = 503.0
+offset_right = 231.0
+offset_bottom = 904.0
+texture_normal = ExtResource("9_2o6r5")
 ingredient_type = ExtResource("9_ioo17")
+
+[node name="Silver" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+offset_left = 1719.0
+offset_top = 355.0
+offset_right = 1865.0
+offset_bottom = 463.0
+texture_normal = ExtResource("10_k3n1d")
+ingredient_type = ExtResource("10_ic0uy")
 
 [node name="Trash" parent="InteractCanvas" instance=ExtResource("5_036b0")]
 offset_left = 337.0
@@ -65,7 +77,7 @@ offset_bottom = 1159.0
 scale = Vector2(-1, 1)
 
 [node name="SpawnMarker" type="Marker2D" parent="."]
-position = Vector2(161, 373)
+position = Vector2(251, 369)
 
 [node name="Positon1Marker" type="Marker2D" parent="."]
 position = Vector2(1118, 250)

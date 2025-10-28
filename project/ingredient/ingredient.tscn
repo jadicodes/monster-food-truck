@@ -1,16 +1,14 @@
 [gd_scene load_steps=3 format=3 uid="uid://b563telj732vp"]
 
-[ext_resource type="Texture2D" uid="uid://nu3prwpbup2y" path="res://icon.svg" id="1_ifhc5"]
 [ext_resource type="Script" uid="uid://dn2fgfwnmrpft" path="res://ingredient/ingredient.gd" id="1_uqi5k"]
 
-[node name="Ingredient" type="TextureButton"]
-anchors_preset = -1
-anchor_right = 0.067
-anchor_bottom = 0.119
-offset_right = -0.639999
-offset_bottom = -0.520004
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-texture_normal = ExtResource("1_ifhc5")
+[sub_resource type="CircleShape2D" id="CircleShape2D_uqi5k"]
+radius = 17.1172
+
+[node name="Ingredient" type="StaticBody2D"]
 script = ExtResource("1_uqi5k")
+
+[node name="IngredientShape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_uqi5k")
+
+[node name="Sprite" type="Sprite2D" parent="."]
