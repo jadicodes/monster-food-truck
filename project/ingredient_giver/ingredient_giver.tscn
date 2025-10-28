@@ -1,10 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://dsfofjwtvrj1"]
+[gd_scene load_steps=4 format=3 uid="uid://dsfofjwtvrj1"]
 
+[ext_resource type="Shader" uid="uid://bw0y776q846cp" path="res://ingredient_giver/hover_highlight.gdshader" id="1_jn3j6"]
 [ext_resource type="Script" uid="uid://bp8kds4yetfwa" path="res://ingredient_giver/ingredient_giver.gd" id="2_jn3j6"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oguel"]
+resource_local_to_scene = true
+shader = ExtResource("1_jn3j6")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 8.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/enabled = false
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
+
 [node name="IngredientGiver" type="TextureButton"]
+material = SubResource("ShaderMaterial_oguel")
 offset_right = 647.0
 offset_bottom = 356.0
 script = ExtResource("2_jn3j6")
 
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

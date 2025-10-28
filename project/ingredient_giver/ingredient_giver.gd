@@ -11,3 +11,11 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	food_grabbed.emit(ingredient_type)
+
+
+func _on_mouse_entered() -> void:
+	material.set_shader_parameter("enabled", true)
+
+
+func _on_mouse_exited() -> void:
+	material.set_shader_parameter("enabled", false)

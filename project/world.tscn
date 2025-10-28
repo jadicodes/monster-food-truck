@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://ckcrgx2t6jfxy"]
+[gd_scene load_steps=22 format=3 uid="uid://ckcrgx2t6jfxy"]
 
 [ext_resource type="Texture2D" uid="uid://df3c30rx4pfpt" path="res://foreground.png" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://bcrtv0fqfsd1h" path="res://world.gd" id="1_tlwt5"]
@@ -13,6 +13,238 @@
 [ext_resource type="Texture2D" uid="uid://b4mf3tqqdp3bb" path="res://table.png" id="9_wse8f"]
 [ext_resource type="Resource" uid="uid://qbmvpac1wo3c" path="res://ingredient_giver/ingredient_types/silver.tres" id="10_ic0uy"]
 [ext_resource type="Texture2D" uid="uid://w5263qagivst" path="res://ingredient_giver/ingredient_types/silver.png" id="10_k3n1d"]
+
+[sub_resource type="Shader" id="Shader_2o6r5"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform bool allow_out_of_bounds = true;
+uniform float outline_thickness : hint_range(0.0, 16.0, 1.0) = 1.0;
+uniform vec4 outline_color : source_color = vec4(1.0);
+uniform bool enabled = false;
+uniform vec4 modulate_color : source_color = vec4(1.0);
+
+bool is_inside_usquare(vec2 x) {
+	return x == clamp(x, vec2(0.0), vec2(1.0));
+}
+
+vec4 blend(vec4 bottom, vec4 top) {
+    float alpha = top.a + bottom.a * (1.0 - top.a);
+    if (alpha < 0.0001) return vec4(0.0);
+    vec3 color = mix(bottom.rgb * bottom.a, top.rgb, top.a) / alpha;
+    return vec4(color, alpha);
+}
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV) * modulate_color;
+	vec4 result_color = texture_color;
+
+	if (enabled && outline_thickness > 0.0 && outline_color.a > 0.0) {
+		float max_alpha = 0.0;
+
+		for (float y = -outline_thickness; y <= outline_thickness; y++) {
+			for (float x = -outline_thickness; x <= outline_thickness; x++) {
+				vec2 offset_uv = UV + vec2(x, y) * TEXTURE_PIXEL_SIZE;
+
+				if (!allow_out_of_bounds && !is_inside_usquare(offset_uv)) continue;
+
+				if (length(vec2(x, y)) <= outline_thickness) {
+					float sample_alpha = texture(TEXTURE, offset_uv).a;
+					max_alpha = max(max_alpha, sample_alpha);
+				}
+			}
+		}
+
+		vec4 outline = vec4(outline_color.rgb, max_alpha * outline_color.a);
+		result_color = blend(outline, texture_color);
+	}
+
+	COLOR = result_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_70uel"]
+resource_local_to_scene = true
+shader = SubResource("Shader_2o6r5")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 8.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/enabled = false
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Shader" id="Shader_hiqwa"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform bool allow_out_of_bounds = true;
+uniform float outline_thickness : hint_range(0.0, 16.0, 1.0) = 1.0;
+uniform vec4 outline_color : source_color = vec4(1.0);
+uniform bool enabled = false;
+uniform vec4 modulate_color : source_color = vec4(1.0);
+
+bool is_inside_usquare(vec2 x) {
+	return x == clamp(x, vec2(0.0), vec2(1.0));
+}
+
+vec4 blend(vec4 bottom, vec4 top) {
+    float alpha = top.a + bottom.a * (1.0 - top.a);
+    if (alpha < 0.0001) return vec4(0.0);
+    vec3 color = mix(bottom.rgb * bottom.a, top.rgb, top.a) / alpha;
+    return vec4(color, alpha);
+}
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV) * modulate_color;
+	vec4 result_color = texture_color;
+
+	if (enabled && outline_thickness > 0.0 && outline_color.a > 0.0) {
+		float max_alpha = 0.0;
+
+		for (float y = -outline_thickness; y <= outline_thickness; y++) {
+			for (float x = -outline_thickness; x <= outline_thickness; x++) {
+				vec2 offset_uv = UV + vec2(x, y) * TEXTURE_PIXEL_SIZE;
+
+				if (!allow_out_of_bounds && !is_inside_usquare(offset_uv)) continue;
+
+				if (length(vec2(x, y)) <= outline_thickness) {
+					float sample_alpha = texture(TEXTURE, offset_uv).a;
+					max_alpha = max(max_alpha, sample_alpha);
+				}
+			}
+		}
+
+		vec4 outline = vec4(outline_color.rgb, max_alpha * outline_color.a);
+		result_color = blend(outline, texture_color);
+	}
+
+	COLOR = result_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2u3nc"]
+resource_local_to_scene = true
+shader = SubResource("Shader_hiqwa")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 8.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/enabled = false
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Shader" id="Shader_udxuc"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform bool allow_out_of_bounds = true;
+uniform float outline_thickness : hint_range(0.0, 16.0, 1.0) = 1.0;
+uniform vec4 outline_color : source_color = vec4(1.0);
+uniform bool enabled = false;
+uniform vec4 modulate_color : source_color = vec4(1.0);
+
+bool is_inside_usquare(vec2 x) {
+	return x == clamp(x, vec2(0.0), vec2(1.0));
+}
+
+vec4 blend(vec4 bottom, vec4 top) {
+    float alpha = top.a + bottom.a * (1.0 - top.a);
+    if (alpha < 0.0001) return vec4(0.0);
+    vec3 color = mix(bottom.rgb * bottom.a, top.rgb, top.a) / alpha;
+    return vec4(color, alpha);
+}
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV) * modulate_color;
+	vec4 result_color = texture_color;
+
+	if (enabled && outline_thickness > 0.0 && outline_color.a > 0.0) {
+		float max_alpha = 0.0;
+
+		for (float y = -outline_thickness; y <= outline_thickness; y++) {
+			for (float x = -outline_thickness; x <= outline_thickness; x++) {
+				vec2 offset_uv = UV + vec2(x, y) * TEXTURE_PIXEL_SIZE;
+
+				if (!allow_out_of_bounds && !is_inside_usquare(offset_uv)) continue;
+
+				if (length(vec2(x, y)) <= outline_thickness) {
+					float sample_alpha = texture(TEXTURE, offset_uv).a;
+					max_alpha = max(max_alpha, sample_alpha);
+				}
+			}
+		}
+
+		vec4 outline = vec4(outline_color.rgb, max_alpha * outline_color.a);
+		result_color = blend(outline, texture_color);
+	}
+
+	COLOR = result_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ikiii"]
+resource_local_to_scene = true
+shader = SubResource("Shader_udxuc")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 8.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/enabled = false
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Shader" id="Shader_cbp6q"]
+resource_local_to_scene = true
+code = "shader_type canvas_item;
+
+uniform bool allow_out_of_bounds = true;
+uniform float outline_thickness : hint_range(0.0, 16.0, 1.0) = 1.0;
+uniform vec4 outline_color : source_color = vec4(1.0);
+uniform bool enabled = false;
+uniform vec4 modulate_color : source_color = vec4(1.0);
+
+bool is_inside_usquare(vec2 x) {
+	return x == clamp(x, vec2(0.0), vec2(1.0));
+}
+
+vec4 blend(vec4 bottom, vec4 top) {
+    float alpha = top.a + bottom.a * (1.0 - top.a);
+    if (alpha < 0.0001) return vec4(0.0);
+    vec3 color = mix(bottom.rgb * bottom.a, top.rgb, top.a) / alpha;
+    return vec4(color, alpha);
+}
+
+void fragment() {
+	vec4 texture_color = texture(TEXTURE, UV) * modulate_color;
+	vec4 result_color = texture_color;
+
+	if (enabled && outline_thickness > 0.0 && outline_color.a > 0.0) {
+		float max_alpha = 0.0;
+
+		for (float y = -outline_thickness; y <= outline_thickness; y++) {
+			for (float x = -outline_thickness; x <= outline_thickness; x++) {
+				vec2 offset_uv = UV + vec2(x, y) * TEXTURE_PIXEL_SIZE;
+
+				if (!allow_out_of_bounds && !is_inside_usquare(offset_uv)) continue;
+
+				if (length(vec2(x, y)) <= outline_thickness) {
+					float sample_alpha = texture(TEXTURE, offset_uv).a;
+					max_alpha = max(max_alpha, sample_alpha);
+				}
+			}
+		}
+
+		vec4 outline = vec4(outline_color.rgb, max_alpha * outline_color.a);
+		result_color = blend(outline, texture_color);
+	}
+
+	COLOR = result_color;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_26xuy"]
+resource_local_to_scene = true
+shader = SubResource("Shader_cbp6q")
+shader_parameter/allow_out_of_bounds = true
+shader_parameter/outline_thickness = 8.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/enabled = false
+shader_parameter/modulate_color = Color(1, 1, 1, 1)
 
 [node name="World" type="Control"]
 layout_mode = 3
@@ -38,6 +270,7 @@ texture = ExtResource("9_wse8f")
 [node name="InteractCanvas" type="CanvasLayer" parent="."]
 
 [node name="Cauldron" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+material = SubResource("ShaderMaterial_70uel")
 offset_left = 1272.0
 offset_top = 724.0
 offset_right = 1919.0
@@ -46,25 +279,28 @@ texture_normal = ExtResource("4_gbfbk")
 ingredient_type = ExtResource("4_036b0")
 
 [node name="Garlic" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
+material = SubResource("ShaderMaterial_2u3nc")
 offset_left = 1624.0
 offset_top = 220.0
-offset_right = 1729.0
+offset_right = 1744.0
 offset_bottom = 301.0
 texture_normal = ExtResource("7_ioo17")
 ingredient_type = ExtResource("6_dwbse")
 
 [node name="Plate" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
-offset_left = 3.0
+material = SubResource("ShaderMaterial_ikiii")
+offset_left = -4.0
 offset_top = 503.0
-offset_right = 231.0
+offset_right = 224.0
 offset_bottom = 904.0
 texture_normal = ExtResource("9_2o6r5")
 ingredient_type = ExtResource("9_ioo17")
 
 [node name="Silver" parent="InteractCanvas" instance=ExtResource("4_aqk2v")]
-offset_left = 1719.0
+material = SubResource("ShaderMaterial_26xuy")
+offset_left = 1700.0
 offset_top = 355.0
-offset_right = 1865.0
+offset_right = 1861.0
 offset_bottom = 463.0
 texture_normal = ExtResource("10_k3n1d")
 ingredient_type = ExtResource("10_ic0uy")
